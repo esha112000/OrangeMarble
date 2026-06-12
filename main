@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orange Marble — Summer Co-op Plan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #fdf8f3;
+    color: #2c2416;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Cover slide ── */
+  .cover {
+    background: #f4a22d;
+    padding: 56px 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    right: 80px;
+    bottom: -80px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .logo-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.9;
+  }
+
+  .logo-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cover h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .meta-pill {
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  /* ── Main content ── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ── Timeline strip ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b8824a;
+    margin-bottom: 14px;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tl-card {
+    background: #fff;
+    border: 1px solid #f0e4d0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .tl-dot-1 { background: #f4a22d; }
+  .tl-dot-2 { background: #e07b1a; }
+  .tl-dot-3 { background: #a04a10; }
+
+  .tl-card-label { font-size: 13px; font-weight: 600; color: #2c2416; }
+  .tl-card-sub { font-size: 11px; color: #b8824a; margin-top: 2px; }
+
+  /* ── Rhythm bar ── */
+  .rhythm {
+    background: #fff8f0;
+    border: 1px solid #f0e4d0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+
+  .rhythm-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 16px;
+    border-right: 1px solid #f0e4d0;
+  }
+
+  .rhythm-item:first-child { padding-left: 0; }
+  .rhythm-item:last-child { border-right: none; }
+
+  .rhythm-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #c8924a;
+  }
+
+  .rhythm-val {
+    font-size: 13px;
+    color: #5a3e20;
+  }
+
+  .rhythm-val strong { color: #e07b1a; font-weight: 600; }
+
+  /* ── Phase divider ── */
+  .phase-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 12px;
+  }
+
+  .phase-divider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phase-divider-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #b8824a;
+  }
+
+  .phase-divider-line {
+    flex: 1;
+    height: 1px;
+    background: #f0e4d0;
+  }
+
+  /* ── Month cards ── */
+  .month-card {
+    background: #fff;
+    border: 1px solid #f0e4d0;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .month-card:hover {
+    box-shadow: 0 2px 12px rgba(244,162,45,0.1);
+    border-color: #e8c898;
+  }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .month-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ph-adopt .month-badge  { background: #fff3e0; color: #c87020; }
+  .ph-build .month-badge  { background: #fde8cc; color: #a05010; }
+  .ph-ship  .month-badge  { background: #fad8b0; color: #804010; }
+
+  .month-title {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c2416;
+  }
+
+  .month-tag {
+    font-size: 11px;
+    color: #c8a070;
+    white-space: nowrap;
+  }
+
+  .chevron {
+    font-size: 10px;
+    color: #d0a870;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .month-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid #faf0e4;
+  }
+
+  .month-body.open { display: block; }
+
+  .deliverables {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .deliverables li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid #faf0e4;
+    font-size: 14px;
+    color: #5a3e20;
+    line-height: 1.55;
+  }
+
+  .deliverables li:last-child { border-bottom: none; }
+
+  .deliverables li::before {
+    content: "→";
+    color: #e8b870;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .note-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #fff8f0;
+    border-left: 3px solid #f4a22d;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: #8a5a20;
+    line-height: 1.5;
+  }
+
+  .meetings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #faf0e4;
+  }
+
+  .mtg {
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: #fff8f0;
+    border: 1px solid #f0e0c8;
+    color: #a07040;
+  }
+
+  .mtg-star {
+    background: #fff3e0;
+    border-color: #f4a22d;
+    color: #c07020;
+    font-weight: 600;
+  }
+
+  /* ── 30-60-90 ── */
+  .goals-section {
+    margin-top: 52px;
+  }
+
+  .goals-header {
+    background: #2c2416;
+    border-radius: 12px 12px 0 0;
+    padding: 28px 32px 24px;
+  }
+
+  .goals-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .goals-header p {
+    font-size: 14px;
+    color: #a09070;
+  }
+
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #f0e4d0;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+  }
+
+  .goal-col {
+    padding: 24px;
+    border-right: 1px solid #f0e4d0;
+    background: #fff;
+  }
+
+  .goal-col:last-child { border-right: none; }
+
+  .goal-day-num {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .g-30 .goal-day-num { color: #f4a22d; }
+  .g-60 .goal-day-num { color: #e07b1a; }
+  .g-90 .goal-day-num { color: #a04a10; }
+
+  .goal-day-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .g-30 .goal-day-label { color: #d09040; }
+  .g-60 .goal-day-label { color: #b06820; }
+  .g-90 .goal-day-label { color: #804010; }
+
+  .goal-theme {
+    font-size: 13px;
+    color: #8a6840;
+    line-height: 1.55;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #f5ece0;
+    margin-bottom: 14px;
+  }
+
+  .goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+  .goal-list li {
+    font-size: 13px;
+    color: #5a3e20;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .goal-list li::before {
+    content: "·";
+    font-size: 18px;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  .g-30 .goal-list li::before { color: #f4a22d; }
+  .g-60 .goal-list li::before { color: #e07b1a; }
+  .g-90 .goal-list li::before { color: #a04a10; }
+
+  @media (max-width: 640px) {
+    .cover { padding: 36px 24px 36px; }
+    .content { padding: 32px 20px 60px; }
+    .timeline { grid-template-columns: 1fr; }
+    .rhythm { flex-direction: column; gap: 12px; }
+    .rhythm-item { border-right: none; padding: 0; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .goal-col { border-right: none; border-bottom: 1px solid #f0e4d0; }
+    .goal-col:last-child { border-bottom: none; }
+    .goals-header { padding: 22px 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="logo-row">
+    <div class="logo-dot"></div>
+    <span class="logo-text">Orange Marble</span>
+  </div>
+  <h1>Summer Co-op Plan<br>Michael &amp; Skye</h1>
+  <p class="cover-sub">Interning under Wayne K. Johnson, managed by Dev, Yash and Esha (PM team)</p>
+  <div class="meta-row">
+    <span class="meta-pill">Michael &amp; Skye</span>
+    <span class="meta-pill">Month 1 plan</span>
+    <span class="meta-pill">Website design and performance</span>
+    <span class="meta-pill">Mon and Fri check-ins</span>
+    <span class="meta-pill">PM team: Dev, Yash and Esha</span>
+    <span class="meta-pill">Owner: Wayne K. Johnson</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- Timeline -->
+  <div class="section-title">Month 1 at a glance</div>
+  <div class="timeline">
+    <div class="tl-card">
+      <div class="tl-dot tl-dot-1"></div>
+      <div>
+        <div class="tl-card-label">Weeks 1 and 2</div>
+        <div class="tl-card-sub">Shadow the PM team, explore the site, decide platform direction</div>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-dot tl-dot-2"></div>
+      <div>
+        <div class="tl-card-label">Week 3</div>
+        <div class="tl-card-sub">Full audit and style guide</div>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-dot tl-dot-3"></div>
+      <div>
+        <div class="tl-card-label">Week 4</div>
+        <div class="tl-card-sub">First real build and end of month demo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rhythm -->
+  <div class="rhythm">
+    <div class="rhythm-item">
+      <span class="rhythm-label">Monday</span>
+      <span class="rhythm-val"><strong>30 min</strong> to kick off the week</span>
+    </div>
+    <div class="rhythm-item">
+      <span class="rhythm-label">Friday</span>
+      <span class="rhythm-val"><strong>30 min</strong> to review and wrap up</span>
+    </div>
+    <div class="rhythm-item">
+      <span class="rhythm-label">In between</span>
+      <span class="rhythm-val">Mostly async, with calls whenever needed</span>
+    </div>
+  </div>
+
+  <!-- Month 1 -->
+  <div class="phase-divider">
+    <div class="phase-divider-dot" style="background:#f4a22d"></div>
+    <span class="phase-divider-label">Month 1 — Adoption and Onboarding</span>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="month-card ph-adopt">
+    <div class="month-header" onclick="toggle(this)">
+      <span class="month-badge">Week 1</span>
+      <span class="month-title">Introductions, shadowing and getting set up</span>
+      <span class="month-tag">Getting started</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="month-body open">
+      <ul class="deliverables">
+        <li>Intro call with the PM team (Dev, Yash and Esha) to get a feel for Michael and Skye's skill level, how comfortable they are with web development, and how they like to work</li>
+        <li>Both shadow the PM team on anything live that week so they can see how decisions get made at Orange Marble</li>
+        <li>Get access to the Ghost dashboard and spend time on their own exploring the site structure and how pages are built</li>
+        <li>Go through all 7 live pages as a real visitor and jot down honest first impressions, what feels off, what's missing, what works</li>
+      </ul>
+      <div class="note-box">
+        The PM team will confirm by end of this week whether to keep building on Ghost or go in a different direction. Worth discussing with Wayne too since it's his site and his call.
+      </div>
+      <div class="meetings">
+        <span class="mtg">Monday intro call, 30 min</span>
+        <span class="mtg">Friday sync, 30 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-card ph-adopt">
+    <div class="month-header" onclick="toggle(this)">
+      <span class="month-badge">Week 2</span>
+      <span class="month-title">Full site audit</span>
+      <span class="month-tag">Discovery</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="month-body">
+      <ul class="deliverables">
+        <li>Michael and Skye split the 7 pages and each audit their half for both design and code quality: fonts, spacing, colors, responsiveness, any broken or inconsistent elements</li>
+        <li>They swap and review each other's half so nothing gets missed</li>
+        <li>Both write up their findings with screenshots in one shared doc</li>
+        <li>Together they put together a priority list for the PM team and Wayne, ranking what needs the most attention</li>
+      </ul>
+      <div class="meetings">
+        <span class="mtg">Monday kickoff, 30 min</span>
+        <span class="mtg">Friday audit review, 30 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-card ph-adopt">
+    <div class="month-header" onclick="toggle(this)">
+      <span class="month-badge">Week 3</span>
+      <span class="month-title">Style guide and site foundation</span>
+      <span class="month-tag">Foundation</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="month-body">
+      <ul class="deliverables">
+        <li>Michael and Skye work together to define the design foundation: brand colors, typography, spacing, and button styles that every page will follow going forward</li>
+        <li>They also decide on the Ghost theme approach together, whether to customize the existing one or pick a new one, and get sign-off from the PM team before moving forward</li>
+        <li>Both take on equal parts of a proof-of-concept: apply the style guide to the homepage so the PM team and Wayne can see the direction before committing to it</li>
+      </ul>
+      <div class="meetings">
+        <span class="mtg">Monday kickoff, 30 min</span>
+        <span class="mtg">Friday style review, 30 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-card ph-adopt">
+    <div class="month-header" onclick="toggle(this)">
+      <span class="month-badge">Week 4</span>
+      <span class="month-title">Header, footer, nav and homepage first pass</span>
+      <span class="month-tag">First real build</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="month-body">
+      <ul class="deliverables">
+        <li>Michael and Skye split the work evenly: one takes the header and nav, the other takes the footer and homepage layout, then they review each other's work before Friday</li>
+        <li>By the end of the week the site should have a consistent header, nav and footer across all pages, with the homepage looking noticeably more polished than when they started</li>
+        <li>End of month demo with the PM team and Wayne to show what's been built and lock in the plan for Month 2</li>
+      </ul>
+      <div class="meetings">
+        <span class="mtg">Monday kickoff, 30 min</span>
+        <span class="mtg mtg-star">Friday Month 1 demo, 30 min</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30-60-90 -->
+  <div class="goals-section">
+    <div class="goals-header">
+      <h2>30, 60 and 90 Day Goals</h2>
+      <p>What we want Michael and Skye to have accomplished at each milestone</p>
+    </div>
+    <div class="goals-grid">
+
+      <div class="goal-col g-30">
+        <div class="goal-day-num">30</div>
+        <div class="goal-day-label">Days, end of Month 1</div>
+        <div class="goal-theme">They know the project, the team, and where the site stands. No more unknowns.</div>
+        <ul class="goal-list">
+          <li>Platform decision confirmed with the PM team and Wayne</li>
+          <li>Full audit done and shared with the team</li>
+          <li>Style guide agreed on and signed off</li>
+          <li>Header, footer and nav consistent across all pages</li>
+          <li>Homepage first pass reviewed and approved</li>
+        </ul>
+      </div>
+
+      <div class="goal-col g-60">
+        <div class="goal-day-num">60</div>
+        <div class="goal-day-label">Days, end of Month 2</div>
+        <div class="goal-theme">Every page on the site looks like it belongs to the same organization.</div>
+        <ul class="goal-list">
+          <li>All 7 pages consistent in design</li>
+          <li>Site works well on mobile</li>
+          <li>Tested across Chrome, Safari and Firefox</li>
+          <li>Each service page clearly explains what Orange Marble offers</li>
+          <li>Both working independently with minimal input needed</li>
+        </ul>
+      </div>
+
+      <div class="goal-col g-90">
+        <div class="goal-day-num">90</div>
+        <div class="goal-day-label">Days, final week</div>
+        <div class="goal-theme">A site Wayne is proud to share, with clear docs so the work lives on after the co-op ends.</div>
+        <ul class="goal-list">
+          <li>Lighthouse scores improved across the board</li>
+          <li>Accessibility pass done</li>
+          <li>Full QA signed off with no broken pages or links</li>
+          <li>Handoff doc written and handed to the PM team</li>
+          <li>Final demo done with Wayne and the PM team</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  }
+  document.querySelector('.month-body.open').previousElementSibling.querySelector('.chevron').style.transform = 'rotate(180deg)';
+</script>
+</body>
+</html>
